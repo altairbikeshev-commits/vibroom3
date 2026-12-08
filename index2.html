@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibroom</title>
+<meta name="claude:search" content="Vibroom, тёмный музыкальный сайт со стримингом в стиле Spotify. На странице подборка популярных артистов с фильтром по жанрам, список лучших треков и плеер, который играет короткий синтезированный бит. Тёмное оформление с фиолетовым и неоновым акцентом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home" aria-label="Vibroom, на главную"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="wm">Vib<em>room</em></span></a>
+<nav aria-label="Страницы"><a href="#home">Главная</a><a href="#browse">Обзор</a><a href="#library">Моё</a></nav>
+<button class="btn" id="startBtn" aria-label="Слушать"><span class="bt">Слушать</span><span class="bi">▶</span></button>
+</div></header>
+
+<section class="hero" id="top" data-page="home"><div class="wrap">
+<h1 aria-label="Vibroom"><b class="l" style="--i:0">V</b><b class="l" style="--i:1">i</b><b class="l a" style="--i:2">b</b><b class="l" style="--i:3">r</b><b class="l" style="--i:4">o</b><b class="l" style="--i:5">o</b><b class="l" style="--i:6">m</b></h1>
+<p>Музыка, которая звучит в темноте. Популярные артисты, свежие хиты и один плеер на всё.</p>
+<div class="row"><button class="btn" id="heroPlay">Включить радио</button><a class="ghost" href="#home" data-go="artists">Выбрать артиста</a></div>
+<canvas id="eq" aria-hidden="true"></canvas>
+</div></section>
+
+<div class="marq" aria-hidden="true" data-page="home"><div class="mt" id="mt"></div></div>
+<section class="sec" id="artists" data-page="home"><div class="wrap">
+<div class="head"><h2>Популярные артисты</h2><div class="chips" id="chips" role="group" aria-label="Жанр"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec" id="radio" data-page="browse"><div class="wrap">
+<div class="head"><h2>Радио Vibroom</h2><p style="color:var(--muted);font-size:14px">Нажмите на станцию, дальше треки идут сами</p></div>
+<div class="stations" id="stations"></div>
+</div></section>
+
+<section class="sec" id="foryou" data-page="home"><div class="wrap">
+<div class="head"><div style="flex:1;min-width:240px"><h2>Для вас</h2><p id="fyNote" style="color:var(--muted);font-size:14px;margin-top:6px"></p></div>
+<div class="plact"><button class="btn" id="fyPlay">Включить рекомендации</button><button class="ghost" id="fyRefresh">Обновить</button><button class="ghost" id="fyReset">Сбросить историю</button></div></div>
+<div class="list" id="fyList"></div>
+</div></section>
+
+<section class="sec" id="live" data-page="browse"><div class="wrap">
+<div class="head"><h2>Сейчас в эфире</h2><p style="color:var(--muted);font-size:14px">Демо-лента: примеры активности, не реальные пользователи</p></div>
+<div class="feed" id="feed" aria-live="off"></div>
+</div></section>
+
+<section class="sec" id="chart" data-page="browse"><div class="wrap">
+<div class="head"><h2>Топ треков Vibroom</h2><p style="color:var(--muted);font-size:14px">Редакционная подборка</p></div>
+<div class="list" id="list"></div>
+</div></section>
+
+<section class="sec" id="likes" data-page="library"><div class="wrap">
+<div class="head"><div style="flex:1;min-width:240px"><h2>Мне нравится</h2><p id="lkCount" style="color:var(--muted);font-size:14px;margin-top:6px"></p></div>
+<div class="plact"><button class="btn" id="lkPlay">Слушать</button><button class="ghost" id="lkClear">Очистить</button></div></div>
+<div class="list" id="lkList"></div>
+</div></section>
+
+<section class="sec" id="playlist" data-page="library"><div class="wrap">
+<div class="head"><div style="flex:1;min-width:240px"><input class="plname" id="plName" maxlength="40" value="Мой плейлист" aria-label="Название плейлиста"><p id="plCount" style="color:var(--muted);font-size:14px;margin-top:6px">Нажмите на название, чтобы переименовать</p></div>
+<div class="plact"><button class="btn" id="plPlay">Слушать</button><button class="ghost" id="plShuffle">Перемешать</button><button class="ghost" id="plClear">Очистить</button></div></div>
+<div class="list" id="plList"></div>
+</div></section>
+<div id="toast" role="status" aria-live="polite"><span id="toastTx"></span><button id="toastBtn" hidden></button></div>
+
+<section class="sec" id="about" data-page="home"><div class="wrap">
+<div class="head"><h2>Почему Vibroom</h2></div>
+<div class="about">
+<div><b>Тёмный режим всегда</b><p>Интерфейс без ярких пятен. Глаза отдыхают, музыка на первом плане.</p></div>
+<div><b>Один плеер</b><p>Включайте трек из любого раздела. Плеер остаётся внизу и не прерывается.</p></div>
+<div><b>Живая подборка</b><p>Хиты артистов, которых слушают прямо сейчас, собраны в одном месте.</p></div>
+</div></div></section>
+<footer><div class="wrap"><span>© Vibroom, 2026</span><span>В плеере звучит синтезированная музыка, у каждого артиста своя; это не его песни. Оригинальные записи открываются по ссылкам в сервисах правообладателей. Обложки нарисованы автоматически.</span></div></footer>
+
+<div id="bar"><div class="wrap">
+<div class="now"><div class="cv" id="nCv"></div><button class="ic" id="likeCur" aria-label="Мне нравится" title="Мне нравится">♡</button><button class="ic" id="addCur" aria-label="Добавить в плейлист" title="Добавить в плейлист">+</button><div style="min-width:0"><b id="nT">Выберите трек</b><span><em class="badge" style="font-style:normal">Радио</em><em id="nA" style="font-style:normal;overflow:hidden;text-overflow:ellipsis">Vibroom</em><a class="nl" id="nL" href="#" target="_blank" rel="noopener">Оригинал ↗</a></span></div></div>
+<div class="ctl">
+<div class="btns">
+<button class="ic sk" id="prev" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button class="ic main" id="pp" aria-label="Играть"><svg viewBox="0 0 24 24" id="ppI"><path d="M7 4l13 8-13 8z"/></svg></button>
+<button class="ic sk" id="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+</div>
+<div class="prog"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка"><span id="dur">3:00</span></div>
+</div>
+<div class="vol"><span id="orig" class="orig"></span><span>Громкость</span><input type="range" id="vol" min="0" max="100" value="60" aria-label="Громкость"></div>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
